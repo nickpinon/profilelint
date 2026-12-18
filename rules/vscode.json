@@ -5,5 +5,12 @@
     "status": "Review",
     "advice": "VS Code stores extensions under .vscode\\extensions. The --extensions-dir option redirects extensions only. Check all launch methods before changing it.",
     "reference": "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace"
+  },
+  {
+    "name": ".vscode-shared",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "VS Code stores shared state here. Check support for --shared-data-dir in each build and launch method before changing the location.",
+    "reference": "https://github.com/microsoft/vscode/blob/main/src/vs/platform/environment/common/environmentService.ts"
   }
 ]

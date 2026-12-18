@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".paseo",
+    "kind": "Directory",
+    "status": "Movable",
+    "advice": "Paseo stores daemon state and keys here. Stop the desktop app and daemon before migration. Set PASEO_HOME consistently for Windows clients and verify existing sessions.",
+    "reference": "https://paseo.sh/docs"
+  }
+]

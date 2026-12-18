@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".nrfconnect-apps",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "nRF Connect for Desktop stores installed apps here. Check --apps-root-dir on every launcher shortcut. --user-data-dir controls separate data.",
+    "reference": "nRF Connect for Desktop launcher --help (Directories, --apps-root-dir)"
+  }
+]
