@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".azure",
+    "kind": "Directory",
+    "status": "Movable",
+    "advice": "Check AZURE_CONFIG_DIR. Close Azure CLI sessions and set it to the new private configuration directory. Verify the active account and subscription afterward.",
+    "reference": "https://learn.microsoft.com/en-us/cli/azure/azure-cli-configuration"
+  }
+]

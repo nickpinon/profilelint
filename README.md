@@ -36,6 +36,11 @@ Both data formats include all entries. Review names before sharing a report.
 
 ## Add an application rule
 
+Open the repository root in VS Code to get field suggestions and validation
+for `rules/*.json` from the [local JSON Schema](schemas/rule.schema.json).
+The scanner independently checks fields and rejects duplicate name and kind
+pairs across files. No editor extension or schema download is required.
+
 Create a UTF-8 file under `rules/` for each application. Start with
 [rules/cargo.json](rules/cargo.json). Each file holds a JSON array with one
 object per top-level entry.

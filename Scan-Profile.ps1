@@ -28,12 +28,17 @@ foreach ($file in $files) {
         $entries = ConvertFrom-Json -InputObject $raw -ErrorAction Stop
         if ($raw.TrimStart()[0] -ne '[' -or !$entries) { throw 'Expected a nonempty JSON array.' }
         foreach ($entry in $entries) {
+            foreach ($property in $entry.PSObject.Properties.Name) {
+                if ($property -cnotin 'name','kind','status','advice','reference') {
+                    throw "Unexpected field $property."
+                }
+            }
             foreach ($field in 'name','kind','status','advice','reference') {
                 if ($entry.$field -isnot [string] -or [string]::IsNullOrWhiteSpace($entry.$field)) {
                     throw "Missing or invalid $field."
                 }
             }
-            if ($entry.name -match '[\\/:*?"<>|]' -or $entry.name -in '.', '..') { throw 'Expected a literal entry name.' }
+            if ($entry.name -match '[\\\\/:*?"<>|\x00-\x1f]' -or $entry.name -in '.', '..') { throw 'Expected a literal entry name.' }
             if ($entry.kind -cnotin 'File','Directory') { throw 'Expected File or Directory.' }
             if ($entry.status -cnotin 'OK','Review','Movable') { throw 'Invalid status.' }
             $key = "$($entry.kind):$($entry.name)"

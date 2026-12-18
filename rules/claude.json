@@ -5,5 +5,12 @@
     "status": "Review",
     "advice": "Check CLAUDE_CONFIG_DIR and how each client starts before moving settings.",
     "reference": "https://code.claude.com/docs/en/settings"
+  },
+  {
+    "name": ".claude.json",
+    "kind": "File",
+    "status": "OK",
+    "advice": "Claude Code manages account and project state here. Leave this file with its configuration.",
+    "reference": "https://code.claude.com/docs/en/settings"
   }
 ]

@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".vscode",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "VS Code stores extensions under .vscode\\extensions. The --extensions-dir option redirects extensions only. Check all launch methods before changing it.",
+    "reference": "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace"
+  }
+]

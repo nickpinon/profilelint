@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".kube",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "KUBECONFIG selects configuration files. Check relative certificate paths and other clients before relocating any files.",
+    "reference": "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".npmrc",
+    "kind": "File",
+    "status": "Movable",
+    "advice": "Check npm config get userconfig. Set NPM_CONFIG_USERCONFIG to the new private file path and verify it in a fresh terminal.",
+    "reference": "https://docs.npmjs.com/cli/v11/configuring-npm/npmrc/"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".wslconfig",
+    "kind": "File",
+    "status": "OK",
+    "advice": "WSL 2 reads global settings from this file in the Windows profile root. Leave it here.",
+    "reference": "https://learn.microsoft.com/en-us/windows/wsl/wsl-config"
+  }
+]

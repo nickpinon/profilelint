@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".wezterm.lua",
+    "kind": "File",
+    "status": "OK",
+    "advice": "WezTerm looks for configuration here by default. Leave it here.",
+    "reference": "https://wezterm.org/config/files.html"
+  }
+]

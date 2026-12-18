@@ -1,0 +1,10 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "/rules/*.json"
+      ],
+      "url": "./schemas/rule.schema.json"
+    }
+  ]
+}

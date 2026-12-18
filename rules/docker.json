@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".docker",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "DOCKER_CONFIG redirects Docker CLI configuration. Check Docker Desktop and credential helpers separately before moving any files.",
+    "reference": "https://docs.docker.com/reference/cli/docker/"
+  }
+]

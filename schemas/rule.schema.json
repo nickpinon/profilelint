@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "profilelint application rules",
+  "type": "array",
+  "minItems": 1,
+  "uniqueItems": true,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "kind",
+      "status",
+      "advice",
+      "reference"
+    ],
+    "properties": {
+      "name": {
+        "description": "Exact top-level name, matched without regard to case.",
+        "type": "string",
+        "pattern": "^(?!\\.{1,2}$)(?=.*\\S)[^\\\\/:*?\"<>|\\u0000-\\u001f]+$"
+      },
+      "kind": {
+        "description": "Type of profile entry.",
+        "type": "string",
+        "enum": [
+          "Directory",
+          "File"
+        ]
+      },
+      "status": {
+        "description": "OK stays hidden by default. Use Review for uncertain moves and Movable for a documented relocation option.",
+        "type": "string",
+        "enum": [
+          "OK",
+          "Review",
+          "Movable"
+        ]
+      },
+      "advice": {
+        "description": "Plain-text guidance for Windows users.",
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "reference": {
+        "description": "Supporting documentation for this entry.",
+        "type": "string",
+        "pattern": "\\S"
+      }
+    }
+  }
+}
