@@ -18,17 +18,31 @@ $standard = @(
     'Favorites','Links','Music','OneDrive','Pictures','Saved Games',
     'Searches','Videos'
 )
-$rules = @{
-    '.ssh' = 'OK','Windows OpenSSH uses this directory. Leave it in place.',
-        'https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-server-configuration'
-    '.cargo' = 'Movable','Check CARGO_HOME first. If using defaults, close Rust tools, move to %LOCALAPPDATA%\Rust\cargo, set CARGO_HOME and update PATH and the Rustup uninstall path.',
-        'https://doc.rust-lang.org/cargo/guide/cargo-home.html'
-    '.rustup' = 'Movable','Check RUSTUP_HOME first. If using defaults, close Rust tools, move to %LOCALAPPDATA%\Rust\rustup and set RUSTUP_HOME to match.',
-        'https://rust-lang.github.io/rustup/environment-variables.html'
-    '.claude' = 'Review','Check CLAUDE_CONFIG_DIR and how each client starts before moving settings.',
-        'https://code.claude.com/docs/en/settings'
-    '.codex' = 'Review','Check CODEX_HOME in each client before moving configuration and session data.',
-        'https://developers.openai.com/codex/config-advanced/'
+$rules = @{}
+$appRules = @{}
+$files = @(Get-ChildItem -LiteralPath "$PSScriptRoot\rules" -Filter '*.json' -File -ErrorAction Stop)
+if (!$files.Count) { throw 'No application rules found.' }
+foreach ($file in $files) {
+    try {
+        $raw = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8 -ErrorAction Stop
+        $entries = ConvertFrom-Json -InputObject $raw -ErrorAction Stop
+        if ($raw.TrimStart()[0] -ne '[' -or !$entries) { throw 'Expected a nonempty JSON array.' }
+        foreach ($entry in $entries) {
+            foreach ($field in 'name','kind','status','advice','reference') {
+                if ($entry.$field -isnot [string] -or [string]::IsNullOrWhiteSpace($entry.$field)) {
+                    throw "Missing or invalid $field."
+                }
+            }
+            if ($entry.name -match '[\\/:*?"<>|]' -or $entry.name -in '.', '..') { throw 'Expected a literal entry name.' }
+            if ($entry.kind -cnotin 'File','Directory') { throw 'Expected File or Directory.' }
+            if ($entry.status -cnotin 'OK','Review','Movable') { throw 'Invalid status.' }
+            $key = "$($entry.kind):$($entry.name)"
+            if ($appRules.ContainsKey($key)) { throw "Duplicate rule for $key." }
+            $appRules[$key] = $entry.status, $entry.advice, $entry.reference
+        }
+    } catch {
+        throw "Invalid rule file $($file.Name) - $_"
+    }
 }
 foreach ($name in $standard) {
     $rules[$name] = 'OK','Standard Windows folder name. Leave in place.',$windows
@@ -68,6 +82,8 @@ function Test-ProfileJunction($Entry) {
 }
 
 Get-ChildItem -LiteralPath $profileDir.FullName -Force -ErrorAction Stop | ForEach-Object {
+    $kind = if ($_.PSIsContainer) { "Directory" } else { "File" }
+    $key = "${kind}:$($_.Name)"
     $rule = if ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) {
         if (Test-ProfileJunction $_) {
             'OK','Windows compatibility junction. Leave in place.',$windows
@@ -78,6 +94,8 @@ Get-ChildItem -LiteralPath $profileDir.FullName -Force -ErrorAction Stop | ForEa
         'OK','Windows profile file. Leave in place.','https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives'
     } elseif ($_.PSIsContainer -and $rules.ContainsKey($_.Name)) {
         $rules[$_.Name]
+    } elseif ($appRules.ContainsKey($key)) {
+        $appRules[$key]
     } else {
         'Unknown','No rule. Verify ownership before making changes.',$null
     }

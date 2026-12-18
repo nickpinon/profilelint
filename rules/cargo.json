@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".cargo",
+    "kind": "Directory",
+    "status": "Movable",
+    "advice": "Check CARGO_HOME first. If using defaults, close Rust tools, move to %LOCALAPPDATA%\\Rust\\cargo, set CARGO_HOME and update PATH and the Rustup uninstall path.",
+    "reference": "https://doc.rust-lang.org/cargo/guide/cargo-home.html"
+  }
+]

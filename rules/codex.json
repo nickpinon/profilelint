@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".codex",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "Check CODEX_HOME in each client before moving configuration and session data.",
+    "reference": "https://developers.openai.com/codex/config-advanced/"
+  }
+]

@@ -32,3 +32,19 @@ is unavailable or localized, compatibility junctions may stay under Review.
 ```
 
 Both data formats include all entries. Review names before sharing a report.
+
+## Add an application rule
+
+Create a UTF-8 file under `rules/` for each application. Start with
+[rules/cargo.json](rules/cargo.json). Each file holds a JSON array with one
+object per top-level entry.
+
+- `name` matches an exact file or folder name, ignoring case. Both dot-prefixed and visible names work.
+- `kind` is `File` or `Directory`.
+- `status` is `OK`, `Review` or `Movable`.
+- `advice` explains what to check. The scanner displays it as plain text.
+- `reference` points to supporting documentation.
+
+Each name and kind pair must be unique. Built-in checks for links, Windows
+profile files and standard folders take priority. Unmatched entries remain
+Unknown. Test with `.\profilelint -Path <test-folder> -All`.

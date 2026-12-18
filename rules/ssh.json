@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".ssh",
+    "kind": "Directory",
+    "status": "OK",
+    "advice": "Windows OpenSSH uses this directory. Leave it in place.",
+    "reference": "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-server-configuration"
+  }
+]

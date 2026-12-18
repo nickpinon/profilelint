@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".rustup",
+    "kind": "Directory",
+    "status": "Movable",
+    "advice": "Check RUSTUP_HOME first. If using defaults, close Rust tools, move to %LOCALAPPDATA%\\Rust\\rustup and set RUSTUP_HOME to match.",
+    "reference": "https://rust-lang.github.io/rustup/environment-variables.html"
+  }
+]
