@@ -9,7 +9,8 @@ From the repository in Windows PowerShell, run
 .\profilelint
 ```
 
-The default view hides recognized entries. Use `-All` to include them or
+The default view shows application rules marked `Movable` or `Review`.
+Use `-All` for every entry, including links and unknown names, or
 `-Explain .ssh` to see advice and a reference for an existing entry.
 Run `.\profilelint -Help` for all options.
 

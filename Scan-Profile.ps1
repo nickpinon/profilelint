@@ -7,7 +7,7 @@ Audits immediate Windows profile entries without changing them.
 .\Scan-Profile.ps1 | Where-Object Status -eq Movable | Format-List *
 #>
 [CmdletBinding()]
-param([string]$Path = $env:USERPROFILE)
+param([string]$Path = $env:USERPROFILE, [switch]$FindingsOnly)
 
 $profileDir = Get-Item -LiteralPath $Path -Force -ErrorAction Stop
 if ($profileDir -isnot [System.IO.DirectoryInfo]) { throw 'Expected a directory.' }
@@ -84,7 +84,9 @@ function Test-ProfileJunction($Entry) {
 Get-ChildItem -LiteralPath $profileDir.FullName -Force -ErrorAction Stop | ForEach-Object {
     $kind = if ($_.PSIsContainer) { "Directory" } else { "File" }
     $key = "${kind}:$($_.Name)"
-    $rule = if ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+    $isLink = $_.Attributes -band [IO.FileAttributes]::ReparsePoint
+    if ($FindingsOnly -and ($isLink -or !$appRules.ContainsKey($key))) { return }
+    $rule = if ($isLink) {
         if (Test-ProfileJunction $_) {
             'OK','Windows compatibility junction. Leave in place.',$windows
         } else {
@@ -99,6 +101,7 @@ Get-ChildItem -LiteralPath $profileDir.FullName -Force -ErrorAction Stop | ForEa
     } else {
         'Unknown','No rule. Verify ownership before making changes.',$null
     }
+    if ($FindingsOnly -and $rule[0] -notin 'Movable','Review') { return }
     [pscustomobject]@{
         Status = $rule[0]
         Name = $_.Name

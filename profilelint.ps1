@@ -20,8 +20,8 @@ if ($Help) {
     @'
 profilelint [-Path DIRECTORY] [-All | -Explain NAME | -Json | -Object | -Help]
 
-Default         Show findings and counts for the current Windows profile
--All            Include recognized entries
+Default         Show only Movable and Review application rules
+-All            Show every top-level entry, including unknown names and links
 -Explain NAME   Show advice and reference for one exact entry name
 -Json           Return all entries as a JSON array
 -Object         Return all entries as PowerShell objects
@@ -30,7 +30,8 @@ Default         Show findings and counts for the current Windows profile
     return
 }
 
-$rows = @(& "$PSScriptRoot\Scan-Profile.ps1" -Path $Path)
+$findingsOnly = $PSCmdlet.ParameterSetName -eq 'Display' -and !$All
+$rows = @(& "$PSScriptRoot\Scan-Profile.ps1" -Path $Path -FindingsOnly:$findingsOnly)
 if ($Object) { return $rows }
 if ($Json) { ConvertTo-Json -InputObject $rows -Depth 3 -Compress; return }
 if ($Explain) {
@@ -43,9 +44,9 @@ if ($Explain) {
 $colors = [ordered]@{Movable='Cyan'; Review='Yellow'; Unknown='Gray'; OK='Green'}
 Write-Host "profilelint  $Path"
 $summary = foreach ($status in $colors.Keys) {
+    if ($findingsOnly -and $status -in 'Unknown','OK') { continue }
     $group = @($rows | Where-Object Status -eq $status)
     "$($group.Count) $status"
-    if (!$All -and $status -eq 'OK') { continue }
     foreach ($item in $group) {
         Write-Host ('  {0,-8} ' -f $status) -ForegroundColor $colors[$status] -NoNewline
         if ($status -eq 'Unknown') { Write-Host $item.Name }
