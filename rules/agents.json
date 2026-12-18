@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".agents",
+    "kind": "Directory",
+    "status": "OK",
+    "advice": "Agents discover user skills under .agents/skills. Preserve installed skills.",
+    "reference": "https://developers.openai.com/api/reference/cli"
+  }
+]

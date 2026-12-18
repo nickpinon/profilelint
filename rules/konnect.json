@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".konnect",
+    "kind": "Directory",
+    "status": "OK",
+    "advice": "Konnect stores client installation markers here. Keep them with the installed integration.",
+    "reference": "https://github.com/mixelpixx/Konnect/blob/main/crates/konnect/src/install.rs"
+  }
+]
