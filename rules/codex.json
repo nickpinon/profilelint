@@ -5,5 +5,12 @@
     "status": "Review",
     "advice": "Check CODEX_HOME in each client before moving configuration and session data.",
     "reference": "https://developers.openai.com/codex/config-advanced/"
+  },
+  {
+    "name": ".cache/codex-runtimes",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "Codex runtime files detected. Leave the shared .cache directory in place.",
+    "reference": "Codex runtime directory in the Windows profile"
   }
 ]

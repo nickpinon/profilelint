@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".config/git/ignore",
+    "kind": "File",
+    "status": "OK",
+    "advice": "Git uses this file for global ignore patterns. Leave it in place.",
+    "reference": "https://git-scm.com/docs/gitignore"
+  }
+]

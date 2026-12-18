@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Audits immediate Windows profile entries without changing them.
+Audits Windows profile entries and configured nested paths without changing them.
 .EXAMPLE
 .\Scan-Profile.ps1 | Format-Table Status, Name, Advice -Wrap
 .EXAMPLE
@@ -20,6 +20,7 @@ $standard = @(
 )
 $rules = @{}
 $appRules = @{}
+$parents = @{}
 $files = @(Get-ChildItem -LiteralPath "$PSScriptRoot\rules" -Filter '*.json' -File -ErrorAction Stop)
 if (!$files.Count) { throw 'No application rules found.' }
 foreach ($file in $files) {
@@ -38,7 +39,14 @@ foreach ($file in $files) {
                     throw "Missing or invalid $field."
                 }
             }
-            if ($entry.name -match '[\\\\/:*?"<>|\x00-\x1f]' -or $entry.name -in '.', '..') { throw 'Expected a literal entry name.' }
+            if ($entry.name -notmatch '^(?:[^\\/:*?"<>|\x00-\x1f]*[^\\/:*?"<>|\x00-\x1f. ]/)*[^\\/:*?"<>|\x00-\x1f]*[^\\/:*?"<>|\x00-\x1f. ]$') {
+                throw 'Expected a profile-relative name with literal segments separated by /.'
+            }
+            $parent = $entry.name
+            while ($parent.Contains('/')) {
+                $parent = $parent.Substring(0, $parent.LastIndexOf('/'))
+                $parents[$parent] = $true
+            }
             if ($entry.kind -cnotin 'File','Directory') { throw 'Expected File or Directory.' }
             if ($entry.status -cnotin 'OK','Review','Movable') { throw 'Invalid status.' }
             $key = "$($entry.kind):$($entry.name)"
@@ -86,11 +94,51 @@ function Test-ProfileJunction($Entry) {
     }
 }
 
+# Enumerate only parents of configured paths. Never follow a child link.
+function Get-NestedMatches($Directory, $Prefix) {
+    try {
+        $children = Get-ChildItem -LiteralPath $Directory.FullName -Force -ErrorAction Stop
+    } catch {
+        Write-Warning "Unable to inspect $Prefix"
+        return
+    }
+    foreach ($child in $children) {
+        if ($child.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
+        $relative = "$Prefix/$($child.Name)"
+        $kind = if ($child.PSIsContainer) { 'Directory' } else { 'File' }
+        $match = $appRules["${kind}:$relative"]
+        if ($match -and (!$FindingsOnly -or $match[0] -ne 'OK')) {
+            [pscustomobject]@{
+                Status = $match[0]
+                Name = $relative
+                Advice = $match[1]
+                Reference = $match[2]
+            }
+        }
+        if ($child.PSIsContainer -and $parents.ContainsKey($relative)) {
+            Get-NestedMatches $child $relative
+        }
+    }
+}
+
+function Test-EmptyDirectory($Directory) {
+    # Include hidden and system items. Stop at the first child.
+    try {
+        $iterator = $Directory.EnumerateFileSystemInfos().GetEnumerator()
+        try { return !$iterator.MoveNext() } finally { $iterator.Dispose() }
+    } catch {
+        return $false
+    }
+}
+
 Get-ChildItem -LiteralPath $profileDir.FullName -Force -ErrorAction Stop | ForEach-Object {
     $kind = if ($_.PSIsContainer) { "Directory" } else { "File" }
     $key = "${kind}:$($_.Name)"
     $isLink = $_.Attributes -band [IO.FileAttributes]::ReparsePoint
-    if ($FindingsOnly -and ($isLink -or !$appRules.ContainsKey($key))) { return }
+    if ($isLink -and $FindingsOnly) { return }
+    if (!$isLink -and $_.PSIsContainer -and $parents.ContainsKey($_.Name)) {
+        Get-NestedMatches $_ $_.Name
+    }
     $rule = if ($isLink) {
         if (Test-ProfileJunction $_) {
             'OK','Windows compatibility junction. Leave in place.',$windows
@@ -103,6 +151,8 @@ Get-ChildItem -LiteralPath $profileDir.FullName -Force -ErrorAction Stop | ForEa
         $rules[$_.Name]
     } elseif ($appRules.ContainsKey($key)) {
         $appRules[$key]
+    } elseif ($_.PSIsContainer -and (Test-EmptyDirectory $_)) {
+        'Review','Empty directory. Check which application owns it before removing it.',$null
     } else {
         'Unknown','No rule. Verify ownership before making changes.',$null
     }

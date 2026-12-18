@@ -16,9 +16,9 @@
     ],
     "properties": {
       "name": {
-        "description": "Exact top-level name, matched without regard to case.",
+        "description": "Literal profile-relative path with / separators. Matching ignores case.",
         "type": "string",
-        "pattern": "^(?!\\.{1,2}$)(?=.*\\S)[^\\\\/:*?\"<>|\\u0000-\\u001f]+$"
+        "pattern": "^(?:[^\\\\/:*?\"<>|\\x00-\\x1f]*[^\\\\/:*?\"<>|\\x00-\\x1f. ]/)*[^\\\\/:*?\"<>|\\x00-\\x1f]*[^\\\\/:*?\"<>|\\x00-\\x1f. ]$"
       },
       "kind": {
         "description": "Type of profile entry.",

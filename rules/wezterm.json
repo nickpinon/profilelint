@@ -5,5 +5,12 @@
     "status": "OK",
     "advice": "WezTerm looks for configuration here by default. Leave it here.",
     "reference": "https://wezterm.org/config/files.html"
+  },
+  {
+    "name": ".local/share/wezterm",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "WezTerm may use this directory for logs and live sockets. Leave it in place while WezTerm is running.",
+    "reference": "WezTerm data directory in the Windows profile"
   }
 ]

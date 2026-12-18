@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Check the top level of a Windows user profile without changing it.
+Check a Windows user profile without changing it.
 .EXAMPLE
 .\profilelint
 .EXAMPLE
@@ -20,8 +20,8 @@ if ($Help) {
     @'
 profilelint [-Path DIRECTORY] [-All | -Explain NAME | -Json | -Object | -Help]
 
-Default         Show only Movable and Review application rules
--All            Show every top-level entry, including unknown names and links
+Default         Show application findings and unrecognized empty folders
+-All            Show top-level entries and matched nested paths
 -Explain NAME   Show advice and reference for one exact entry name
 -Json           Return all entries as a JSON array
 -Object         Return all entries as PowerShell objects
@@ -35,6 +35,7 @@ $rows = @(& "$PSScriptRoot\Scan-Profile.ps1" -Path $Path -FindingsOnly:$findings
 if ($Object) { return $rows }
 if ($Json) { ConvertTo-Json -InputObject $rows -Depth 3 -Compress; return }
 if ($Explain) {
+    $Explain = $Explain.Replace('\', '/')
     $entry = $rows | Where-Object Name -eq $Explain
     if (!$entry) { throw "No entry named '$Explain' in '$Path'." }
     $entry | Format-List Name, Status, Advice, Reference
