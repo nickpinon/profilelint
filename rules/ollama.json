@@ -4,6 +4,7 @@
     "kind": "Directory",
     "status": "Movable",
     "advice": "Ollama stores models under .ollama\\models. Stop Ollama, move the models folder to %LOCALAPPDATA%\\Ollama\\models, and set OLLAMA_MODELS.",
-    "reference": "https://github.com/ollama/ollama/blob/main/docs/faq.md#where-are-models-stored"
+    "reference": "https://github.com/ollama/ollama/blob/main/docs/faq.md#where-are-models-stored",
+    "env": "OLLAMA_MODELS"
   }
 ]

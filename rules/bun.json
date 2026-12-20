@@ -4,6 +4,7 @@
     "kind": "Directory",
     "status": "Movable",
     "advice": "Bun installs binaries and cache here by default. Set BUN_INSTALL before reinstalling or moving, and update PATH.",
-    "reference": "https://bun.sh/docs/installation"
+    "reference": "https://bun.sh/docs/installation",
+    "env": "BUN_INSTALL"
   }
 ]

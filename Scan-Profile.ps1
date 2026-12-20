@@ -11,6 +11,7 @@ param([string]$Path = $env:USERPROFILE, [switch]$FindingsOnly)
 
 $profileDir = Get-Item -LiteralPath $Path -Force -ErrorAction Stop
 if ($profileDir -isnot [System.IO.DirectoryInfo]) { throw 'Expected a directory.' }
+$isCurrentProfile = [string]::Equals($profileDir.FullName.TrimEnd('\'), $env:USERPROFILE.TrimEnd('\'), 'OrdinalIgnoreCase')
 
 $windows = 'https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid'
 $standard = @(
@@ -30,7 +31,7 @@ foreach ($file in $files) {
         if ($raw.TrimStart()[0] -ne '[' -or !$entries) { throw 'Expected a nonempty JSON array.' }
         foreach ($entry in $entries) {
             foreach ($property in $entry.PSObject.Properties.Name) {
-                if ($property -cnotin 'name','kind','status','advice','reference') {
+                if ($property -cnotin 'name','kind','status','advice','reference','env') {
                     throw "Unexpected field $property."
                 }
             }
@@ -38,6 +39,13 @@ foreach ($file in $files) {
                 if ($entry.$field -isnot [string] -or [string]::IsNullOrWhiteSpace($entry.$field)) {
                     throw "Missing or invalid $field."
                 }
+            }
+            $envName = $null
+            if ($entry.PSObject.Properties.Name -contains 'env') {
+                if ($entry.env -isnot [string] -or $entry.env -notmatch '^[A-Za-z_][A-Za-z0-9_]*$') {
+                    throw 'Invalid env.'
+                }
+                $envName = $entry.env
             }
             if ($entry.name -notmatch '^(?:[^\\/:*?"<>|\x00-\x1f]*[^\\/:*?"<>|\x00-\x1f. ]/)*[^\\/:*?"<>|\x00-\x1f]*[^\\/:*?"<>|\x00-\x1f. ]$') {
                 throw 'Expected a profile-relative name with literal segments separated by /.'
@@ -51,7 +59,13 @@ foreach ($file in $files) {
             if ($entry.status -cnotin 'OK','Review','Movable') { throw 'Invalid status.' }
             $key = "$($entry.kind):$($entry.name)"
             if ($appRules.ContainsKey($key)) { throw "Duplicate rule for $key." }
-            $appRules[$key] = $entry.status, $entry.advice, $entry.reference
+            $status = $entry.status
+            $advice = $entry.advice
+            if ($envName -and $isCurrentProfile -and ![string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($envName))) {
+                $status = 'OK'
+                $advice = "$envName is set."
+            }
+            $appRules[$key] = $status, $advice, $entry.reference
         }
     } catch {
         throw "Invalid rule file $($file.Name) - $_"

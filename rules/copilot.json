@@ -4,6 +4,7 @@
     "kind": "Directory",
     "status": "Movable",
     "advice": "Copilot CLI uses COPILOT_HOME. Close CLI sessions before migrating the private directory. Check other Copilot clients separately.",
-    "reference": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference"
+    "reference": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference",
+    "env": "COPILOT_HOME"
   }
 ]

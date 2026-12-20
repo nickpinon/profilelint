@@ -46,6 +46,11 @@
         "description": "Supporting documentation for this entry.",
         "type": "string",
         "pattern": "\\S"
+      },
+      "env": {
+        "description": "Optional environment variable that relocates this entry when set.",
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
       }
     }
   }
