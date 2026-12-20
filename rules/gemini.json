@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".gemini",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "Gemini CLI and Antigravity store user settings and state here. Check GEMINI_CLI_HOME and active client configs before moving.",
+    "reference": "https://github.com/google-gemini/gemini-cli"
+  }
+]

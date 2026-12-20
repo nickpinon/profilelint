@@ -1,0 +1,23 @@
+[
+  {
+    "name": ".config",
+    "kind": "Directory",
+    "status": "OK",
+    "advice": "XDG-style configuration directory used by cross-platform CLI tools. Leave in place.",
+    "reference": "https://specifications.freedesktop.org/basedir-spec/latest/"
+  },
+  {
+    "name": ".cache",
+    "kind": "Directory",
+    "status": "OK",
+    "advice": "XDG-style cache directory used by cross-platform CLI tools. Leave in place.",
+    "reference": "https://specifications.freedesktop.org/basedir-spec/latest/"
+  },
+  {
+    "name": ".local",
+    "kind": "Directory",
+    "status": "OK",
+    "advice": "XDG-style local data and bin directory used by cross-platform CLI tools. Leave in place.",
+    "reference": "https://specifications.freedesktop.org/basedir-spec/latest/"
+  }
+]

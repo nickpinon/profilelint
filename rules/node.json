@@ -1,0 +1,16 @@
+[
+  {
+    "name": ".node_repl_history",
+    "kind": "File",
+    "status": "Movable",
+    "advice": "Node.js REPL history file. Set NODE_REPL_HISTORY to relocate or disable it.",
+    "reference": "https://nodejs.org/api/repl.html#environment-variable-options"
+  },
+  {
+    "name": "node_modules",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "Accidental npm or pnpm install in the profile root. Check package.json and lockfiles before removing.",
+    "reference": "https://docs.npmjs.com/cli/v10/configuring-npm/folders"
+  }
+]

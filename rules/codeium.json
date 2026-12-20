@@ -1,0 +1,9 @@
+[
+  {
+    "name": ".codeium",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "Codeium / Windsurf stores local state and language server data here. Check active IDE extensions before removing.",
+    "reference": "https://codeium.com/"
+  }
+]

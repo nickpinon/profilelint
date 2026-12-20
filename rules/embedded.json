@@ -1,0 +1,79 @@
+[
+  {
+    "name": ".arduinoIDE",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "Arduino IDE 2.x configuration and state directory. Check Arduino IDE settings before moving or removing.",
+    "reference": "https://docs.arduino.cc/software/ide-v2/"
+  },
+  {
+    "name": ".cortex-debug",
+    "kind": "File",
+    "status": "Review",
+    "advice": "Cortex-Debug VS Code extension state file. Leave in place if debugging ARM Cortex targets.",
+    "reference": "https://github.com/Marus/cortex-debug"
+  },
+  {
+    "name": ".stm32cubeide",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "STM32CubeIDE user preferences and state. Check active STM32 installations before removing.",
+    "reference": "https://www.st.com/en/development-tools/stm32cubeide.html"
+  },
+  {
+    "name": ".stm32cubemx",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "STM32CubeMX configuration and log directory. Check active STM32 installations before removing.",
+    "reference": "https://www.st.com/en/development-tools/stm32cubemx.html"
+  },
+  {
+    "name": ".stmcube",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "STMicroelectronics Cube shared state directory. Check active STM32 tools before removing.",
+    "reference": "https://www.st.com/en/development-tools/stm32cubeide.html"
+  },
+  {
+    "name": ".stmcufinder",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "ST MCU Finder cache and database directory. Check active STM32 tools before removing.",
+    "reference": "https://www.st.com/en/development-tools/st-mcu-finder.html"
+  },
+  {
+    "name": "STM32CubeIDE",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "Default STM32CubeIDE workspace directory. Check for saved firmware projects before removing.",
+    "reference": "https://www.st.com/en/development-tools/stm32cubeide.html"
+  },
+  {
+    "name": ".TI-trace",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "Texas Instruments Code Composer Studio trace data. Check active TI tools before removing.",
+    "reference": "https://www.ti.com/tool/CCSTUDIO"
+  },
+  {
+    "name": "workspace_ccstheia",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "Default TI Code Composer Studio Theia workspace directory. Check for saved projects before removing.",
+    "reference": "https://www.ti.com/tool/CCSTUDIO"
+  },
+  {
+    "name": "quartus2.ini",
+    "kind": "File",
+    "status": "Review",
+    "advice": "Intel/Altera Quartus settings file. Check active Quartus installations before removing.",
+    "reference": "https://www.intel.com/content/www/us/en/software/programmable/quartus-prime/overview.html"
+  },
+  {
+    "name": "quartus2.qreg",
+    "kind": "File",
+    "status": "Review",
+    "advice": "Intel/Altera Quartus registry/license state file. Check active Quartus installations before removing.",
+    "reference": "https://www.intel.com/content/www/us/en/software/programmable/quartus-prime/overview.html"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "name": "source",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "Default Visual Studio source\\repos directory. Remove if empty or unused in favor of projects or src.",
+    "reference": "https://learn.microsoft.com/en-us/visualstudio/ide/reference/projects-and-solutions-options-dialog-box"
+  }
+]

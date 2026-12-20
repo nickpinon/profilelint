@@ -5,5 +5,12 @@
     "status": "OK",
     "advice": "Git uses this file for global ignore patterns. Leave it in place.",
     "reference": "https://git-scm.com/docs/gitignore"
+  },
+  {
+    "name": ".gitconfig",
+    "kind": "File",
+    "status": "Movable",
+    "advice": "Git supports %USERPROFILE%\\.config\\git\\config when .gitconfig is absent. Move settings after verifying Git for Windows reads the XDG path.",
+    "reference": "https://git-scm.com/docs/git-config#FILES"
   }
 ]

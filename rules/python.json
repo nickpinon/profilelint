@@ -1,0 +1,16 @@
+[
+  {
+    "name": ".idlerc",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "Python IDLE stores user preferences and recent files here. Leave if using IDLE, or remove if unused.",
+    "reference": "https://docs.python.org/3/library/idle.html"
+  },
+  {
+    "name": ".matplotlib",
+    "kind": "Directory",
+    "status": "Movable",
+    "advice": "Matplotlib stores font cache and config here. Set MPLCONFIGDIR to %LOCALAPPDATA%\\matplotlib to relocate it.",
+    "reference": "https://matplotlib.org/stable/users/explain/customizing.html"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "miniconda3",
+    "kind": "Directory",
+    "status": "Movable",
+    "advice": "Default Miniconda user install directory. Reinstall under %LOCALAPPDATA%\\miniconda3 or configure CONDA_ENVS_DIRS and CONDA_PKGS_DIRS.",
+    "reference": "https://docs.conda.io/projects/conda/en/latest/user-guide/configuration/use-condarc.html"
+  },
+  {
+    "name": ".conda",
+    "kind": "Directory",
+    "status": "Review",
+    "advice": "Conda stores environment lists and user state here. Check CONDARC and CONDA_ENVS_DIRS before moving or removing.",
+    "reference": "https://docs.conda.io/projects/conda/en/latest/user-guide/configuration/use-condarc.html"
+  }
+]

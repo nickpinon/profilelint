@@ -1,0 +1,16 @@
+[
+  {
+    "name": ".bash_history",
+    "kind": "File",
+    "status": "Movable",
+    "advice": "Git Bash command history. Set HISTFILE in .bashrc to move it under %LOCALAPPDATA% or %XDG_STATE_HOME%.",
+    "reference": "https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-HISTFILE"
+  },
+  {
+    "name": ".lesshst",
+    "kind": "File",
+    "status": "Movable",
+    "advice": "less pager history file. Set LESSHISTFILE=- to disable it or point it to a cache directory.",
+    "reference": "https://greenwoodsoftware.com/less/faq.html"
+  }
+]
